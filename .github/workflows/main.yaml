@@ -1,23 +1,17 @@
-name: E-Commerce Pipeline
-
-on:
-  workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Welcome
-        run: echo "Welcome to DevOps"
+      - run: echo "Building application"
 
-      - name: Show Date
-        run: date
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Testing application"
 
-      - name: Show Hostname
-        run: hostname
-
-      - name: Show User
-        run: whoami
-
-
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying application"
